@@ -1,0 +1,14 @@
+{
+  "name": "odona",
+  "owner": {
+    "name": "Odona"
+  },
+  "description": "Odona's plugins for Claude: Meta ad intelligence through the Odona MCP.",
+  "plugins": [
+    {
+      "name": "odona",
+      "source": "./plugins/odona",
+      "description": "Research Meta advertisers with Odona: brand research, competitor comparisons, creative and hook research, and briefs on the brands you track."
+    }
+  ]
+}

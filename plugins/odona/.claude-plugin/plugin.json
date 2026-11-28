@@ -1,0 +1,23 @@
+{
+  "name": "odona",
+  "displayName": "Odona",
+  "version": "0.1.0",
+  "description": "Research Meta (Facebook and Instagram) advertisers with Odona: brand research, competitor comparisons, creative and hook research, and briefs on the brands you track. Connects Claude to the Odona MCP; sign in with your Odona account.",
+  "author": {
+    "name": "Odona",
+    "url": "https://odona.io"
+  },
+  "homepage": "https://odona.io",
+  "license": "Apache-2.0",
+  "keywords": [
+    "meta-ads",
+    "facebook-ads",
+    "instagram-ads",
+    "ad-library",
+    "competitor-research",
+    "creative-research",
+    "marketing"
+  ],
+  "privacyPolicyUrl": "https://odona.io/legal/privacy-policy",
+  "termsOfServiceUrl": "https://odona.io/legal/terms-of-service"
+}
