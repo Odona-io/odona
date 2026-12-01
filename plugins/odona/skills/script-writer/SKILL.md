@@ -10,7 +10,7 @@ Takes a winning ad's structure and writes a new script for the person's product.
 ## Steps
 
 1. **The model ad.** An Odona or Ad Library link, or an id. None given: offer to find one, such as the brand's longest-running video (`odona:get_brand_video_ads` with `sort: "longest"` and `limit: 3`).
-2. **Their product.** Ask for the product, offer, audience, length (15, 30 or 60 seconds) and language.
+2. **Their product: always ask first.** Ask for the brand name, the product, the offer, the audience, the length (15, 30 or 60 seconds), the language and the look (colours, style), unless this conversation already has them (see "Ask before writing for the person's own business"). Don't write the script until they answer or skip.
 3. **Estimate and go-ahead.** The ad (1) + its AI analysis (11 for a video, 6 for an image or carousel, 1 if already opened): about 7 to 12 credits.
 4. **The ad and its analysis.** `odona:get_ad` (an ad Odona hasn't seen answers `fetching` first), then `odona:analyze_ad`, both following "Waiting for slow work". A video's analysis gives its script and timing; an image's gives its layout, offer and the text on each image.
 5. **Write the script.** Keep the model's structure, pacing and hook pattern; write every word new. Never reuse its lines, names or claims.
@@ -56,11 +56,12 @@ These are defaults. When the person asks for something else (everything at once,
   Only the counts and where it is saved; no list of what is inside.
 - **Only claim what the data shows.** Every brand, number and ad in the answer comes from a tool answer in this conversation. Advice from general know-how is fine, but say it is general advice, not Odona data. Never name a brand, a price or a result you didn't get from a source.
 - **Say where numbers came from when sources mix.** When the request uses Odona together with other sources (a file, a document, a web search, another tool, your own knowledge), say which data came from Odona and which from the others. Group it or say it in passing ("from Odona: …; from the web: …"); don't tag every line. With Odona the only source, one source line under the title is enough.
+- **Ask before writing for the person's own business.** A launch plan, a brief, a script or an ad of theirs is about their brand, so before writing it, ask for what is missing and wait: the brand name, products and prices, the look (colours, style), the audience, the offer, the budget, the language. Ask only what that step needs and this conversation doesn't already have, in one question dialog: each item offers "Suggest one for me" and "Skip, use a placeholder" (a typed answer goes in the dialog's own text box). When several steps were picked at once, ask once, before any of them. Never present an invented name, price or audience as theirs; a skipped item becomes a marked placeholder, such as [BRAND].
 - **One step per answer.** Answer what was asked, then stop. When a request bundles several steps ("research the market and give me a plan"), do the first one now and offer the rest as next steps, unless the person says to do it all at once.
-- **End with what to do next.** 3 or 4 next steps, one line each. Each one says whether it uses Odona again and what that costs:
+- **End with what to do next.** 3 or 4 next steps, one line each, only ones this connection can do (see "Offer only what this connection can do"). Each one says whether it uses Odona again and what that costs:
   - Works only from the data already fetched (a plan, a brief from this scan): "no Odona credits".
   - Calls Odona: its estimate ("about 6 Odona credits"), and what makes it bigger (an AI analysis: "+11 for a video").
-  - Changes something in the account (tracking, saving, a board): say so and give its cost ("tracks 5 brands, 5 credits").
+  - Changes something in the account (tracking, saving, a board), offered only when the connection has that tool: say so and give its cost.
 
   If you have a question tool, also ask them as a question with those options, so the person picks the next step in one click; otherwise list them and ask which one. A pick of an option that showed its cost and, for a change or an AI analysis, said what it does, is the go-ahead for that step.
 <!-- /shared:answers -->
@@ -75,7 +76,8 @@ These are defaults. When the person asks for something else (everything at once,
   - The connection may not change things: ask the person to reconnect Odona once (Claude Code: `/mcp`, then `odona`), then try again.
   - The tracked-brand limit is reached: give the slots used and the limit; suggest untracking one or upgrading.
   - Wrong input (an unknown brand, an invalid value): fix the input. Never repeat the same call unchanged.
-- **A tool you need isn't there?** Skip that part, say it isn't available yet, and finish the rest. Don't imitate it with other calls.
+- **Offer only what this connection can do.** Some Odona tools are still being built (tracking, saving, boards, brand and Instagram analyses, feedback). Before you offer anything (a next step, a depth, an action), check that the tools it needs are in your tool list right now. A step whose tool isn't there is never offered. If the person asks for it anyway, say it isn't available through Claude yet, and point to the Odona app (`https://app.odona.io`) when it can be done there.
+- **A tool you need isn't there in the middle of a task?** Skip that part, say it isn't available yet, and finish the rest. Don't imitate it with other calls.
 <!-- /shared:start -->
 
 <!-- shared:rules -->
@@ -83,7 +85,7 @@ These are defaults. When the person asks for something else (everything at once,
 
 - **Pick the right brand.** Search with `sort: "best_match"` and `limit: 5`. Choose the row whose website matches the brand and that has the most live ads. If two rows still fit, show both and ask. Never just take the first row.
 - **A brand's size is its live ads,** never a "seen" or discovery counter.
-- **Where the person sells matters.** Odona holds advertisers from every country and its lists can't be filtered by country, so a category's biggest advertisers are often foreign. When a task is about a market, ask where the person sells (in the same question as the depth). Then keep the brands that sell there, judged from what the data shows: a country web domain (`.co.uk`, `.de`), the currency in ads and prices, the country named in ad copy or landing pages. Say how you judged, and mark a brand as a guess when the data doesn't settle it. Page further down a list (within the agreed depth) when the local brands sit lower in it.
+- **Where the person sells matters.** Odona holds advertisers from every country and its lists can't be filtered by country, so a category's biggest advertisers are often foreign. When a task is about a market, ask where the person sells (in the same question as the depth). The options always include **Pakistan** and **Global (every country)**; add up to two more countries the data suggests. Anything else is typed. Then keep the brands that sell there, judged from what the data shows: a country web domain (`.co.uk`, `.de`), the currency in ads and prices, the country named in ad copy or landing pages. Say how you judged, and mark a brand as a guess when the data doesn't settle it. Page further down a list (within the agreed depth) when the local brands sit lower in it.
 - **A brand's country field is not where it advertises.** Don't use it to judge where a brand runs ads.
 - **Numbers before ads.** `odona:get_brand_analytics` answers "how big, how fast, which formats" for 1 credit; pull ads only to show examples.
 - **Don't fetch a brand twice.** A row from a search or `odona:my_brands` already is its record.
@@ -116,7 +118,7 @@ Odona charges the person's credits for what it sends:
 
 Some of these rates are proposals and may still change; every answer's `credits` says what a call really cost.
 
-- **Research and costly tasks start with three depths.** Before the first paid call of a task, ask ONE question with three options, each with what it covers and its estimate (count the calls you plan and multiply by the rates): **Lighter** (10 ads or fewer), **Recommended** (mark it so), **Deeper** (more brands, more ads, a wider search). A skill that lists its own depths uses those. Ask the task's other setup questions (where the person sells, the audience, which brands) in the same dialog. Use your question tool if you have one; otherwise ask in the conversation. Name each AI analysis and each change with its own price. Wait for a pick, then don't ask again at every step.
+- **Research and costly tasks start with three depths.** Before the first paid call of a task, ask ONE question with three options, each with what it covers and its estimate (count the calls you plan and multiply by the rates): **Lighter** (10 ads or fewer), **Recommended** (mark it so), **Deeper** (more brands, more ads, a wider search). These three are always offered, with these labels; a skill that lists its own depths fills them in. You may add one option of your own when the request suggests one (for example, only the brands they named). Ask the task's other setup questions (where the person sells, the audience, which brands) in the same dialog. Use your question tool if you have one; otherwise ask in the conversation. Name each AI analysis and each change with its own price. Wait for a pick, then don't ask again at every step.
 - **Small tasks go ahead.** A task of 3 credits or less needs no question (finding one brand, one ad). Changes and AI analyses always need a yes.
 - **Ask again only when the plan grows** past the pick: another brand, another analysis, more pages.
 - **Fetch what the pick allows.** Lighter keeps lists to 10 ads or fewer; when you only need the right brand, 5 rows. The full data file holds everything the picked depth fetched.
