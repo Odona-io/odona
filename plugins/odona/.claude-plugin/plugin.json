@@ -1,7 +1,7 @@
 {
   "name": "odona",
   "displayName": "Odona",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Research Meta (Facebook and Instagram) advertisers with Odona: brand research, competitor comparisons, creative and hook research, and briefs on the brands you track. Connects Claude to the Odona MCP; sign in with your Odona account.",
   "author": {
     "name": "Odona",

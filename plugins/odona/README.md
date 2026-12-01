@@ -24,7 +24,7 @@ You need an Odona account with a plan. After installing:
 
 ## What it costs
 
-Each Odona tool call uses credits from your Odona plan. Claude says what a long task will cost before it starts, and how many credits it used at the end. Your balance is in the Odona app under Settings → Plan & usage.
+Each Odona tool call uses credits from your Odona plan. Before a research task, Claude offers three depths (lighter, recommended, deeper) with what each will cost, and starts once you pick one. After that it doesn't count credits in its answers; it tells you once if your balance runs low. Your balance is in the Odona app under Settings → Plan & usage.
 
 ## Skills
 
