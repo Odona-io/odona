@@ -14,6 +14,7 @@ plugins/odona/                    the plugin, exactly as customers receive it
 shared/                           the ONE source of text every skill carries
   tools.md                        the tool contract: each tool's inputs, records, limits
   rules.md                        how to read Odona's data
+  answers.md                      how to write an answer (the defaults every skill follows)
   links.md                        how to link brands and ads
   prices.md                       what calls cost in credits
 scripts/sync-shared.mjs           copies shared/ into every skill and checks the skills
@@ -26,7 +27,7 @@ templates/skill/SKILL.md          the starting point for a new skill
 
 A plugin installs straight from git with no build step, and a skill that reads files outside its own folder loads unreliably outside Claude Code. So every skill carries its own copy:
 
-- In `SKILL.md`, the text between `<!-- shared:rules -->` and `<!-- /shared:rules -->` is replaced with `shared/rules.md` (likewise `links`, `prices`).
+- In `SKILL.md`, the text between `<!-- shared:rules -->` and `<!-- /shared:rules -->` is replaced with `shared/rules.md` (likewise `answers`, `links`, `prices`).
 - `references/odona-tools.md` is a copy of `shared/tools.md`, which the skill reads only when it needs a tool's details.
 
 Never edit a copy. Edit the file in `shared/`, run the script, and commit the source and the copies together.
